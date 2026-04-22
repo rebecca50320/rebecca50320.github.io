@@ -27,6 +27,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
   return (
     <motion.article
+      className="h-full"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
@@ -34,11 +35,11 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
     >
       <Link
         to={`/projects/${project.slug}`}
-        className="block group"
+        className="block group h-full"
         aria-label={`View ${project.title} project`}
       >
         <div
-          className="overflow-hidden transition-all duration-500 group-hover:-translate-y-2"
+          className="overflow-hidden transition-all duration-500 group-hover:-translate-y-2 flex flex-col h-full"
           style={{
             borderRadius: radius,
             background: '#FEFEFA',
@@ -111,7 +112,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           </div>
 
           {/* Content */}
-          <div className="p-7">
+          <div className="p-7 flex flex-col flex-1">
             {/* Title */}
             <h3
               className="font-heading text-3xl font-bold mb-2 group-hover:text-primary transition-colors duration-300"
@@ -121,7 +122,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             </h3>
 
             {/* Tagline */}
-            <p className="font-body text-sm mb-5" style={{ color: '#78786C', lineHeight: 1.6 }}>
+            <p className="font-body text-sm mb-5 line-clamp-2" style={{ color: '#78786C', lineHeight: 1.6 }}>
               {project.tagline}
             </p>
 
@@ -133,7 +134,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
               <p className="font-body text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: '#5D7052' }}>
                 The problem
               </p>
-              <p className="font-body text-sm" style={{ color: '#4A4A40', lineHeight: 1.6 }}>
+              <p className="font-body text-sm line-clamp-3" style={{ color: '#4A4A40', lineHeight: 1.6 }}>
                 {project.problem}
               </p>
             </div>
@@ -155,7 +156,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             </div>
 
             {/* CTA */}
-            <div className="flex items-center gap-1.5 font-body text-sm font-semibold" style={{ color: '#5D7052' }}>
+            <div className="mt-auto flex items-center gap-1.5 font-body text-sm font-semibold" style={{ color: '#5D7052' }}>
               View project
               <motion.span
                 className="inline-block"
